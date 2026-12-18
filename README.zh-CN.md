@@ -34,4 +34,4 @@ npm run vault
 
 运行 `npm run build` 后的三个文件在 `dist/locus/`。尚未发布或上架，未经过 Obsidian 实机验收。请先用样本库。
 
-[产品规格](doc/spec.md) · [需求矩阵](doc/spec/2.1-核心需求.md) · [视觉评审](doc/design/README.md) · [场景索引](doc/testplan.md) · [开发交接](doc/log.md)
+[开发工作台](doc/development.md) · [产品规格](doc/spec.md) · [需求矩阵](doc/spec/2.1-核心需求.md) · [视觉评审](doc/design/README.md) · [场景索引](doc/testplan.md) · [开发交接](doc/log.md)

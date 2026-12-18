@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1020 664" width="1020" height="664" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">Locus · 收包顺序的三种窄栏状态</title>
+  <desc id="desc">设计校样。隐藏完成项时本页、直接和周边分别剩一、二、六项。搜索定义控制变量只命中周边。搜索阅读基础规则只命中已完成任务，提供显示入口。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; font-size:14px; fill:#202c36 }
+    .sub { fill:#536574; font-size:12px }
+    .tag { fill:#15685e; font-size:13px; font-weight:600 }
+    .strong { font-weight:600; font-size:13px }
+    .name { font-size:18px; font-weight:600 }
+    .head { font-size:23px; font-weight:700 }
+    .thin { stroke:#d6dfe1; fill:none }
+    .ink { stroke:#147768; stroke-width:2; fill:none; stroke-linecap:round }
+    .count { text-anchor:end; font-variant-numeric:tabular-nums; font-size:13px }
+  </style>
+  <defs>
+    <g id="panel">
+      <rect width="300" height="482" rx="10" fill="#fff" stroke="#d6dfe1"/>
+      <rect x="14" y="14" width="80" height="30" rx="6" fill="#e2f3ee"/>
+      <text x="28" y="34" class="tag">当前笔记</text>
+      <text x="106" y="34">全部任务</text>
+      <g stroke="#536574" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M234 21h11l-2 3v6l3 3h-13l3-3v-6z M239.5 33v5"/>
+        <path d="M278 26a7 7 0 1 0 0 7 M278 21v5h-5"/>
+      </g>
+      <rect x="14" y="55" width="232" height="34" rx="6" class="thin"/>
+      <circle cx="31" cy="71" r="5.5" fill="none" stroke="#536574" stroke-width="1.5"/>
+      <path d="M35 75l4 4 M264 72l4 4 8-9" fill="none" stroke="#536574" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="37" cy="130" r="17" fill="none" stroke="#e0e7e7" stroke-width="3.5"/>
+      <text x="72" y="126" class="name">收包顺序</text>
+      <path class="thin" d="M14 165h272 M14 441h272"/>
+      <text x="18" y="466" class="sub">只读预览</text>
+    </g>
+    <g id="clear">
+      <path d="M222 68l8 8m0-8-8 8" stroke="#536574" stroke-width="1.5"/>
+    </g>
+    <circle id="dot" r="3" fill="#147768"/>
+    <path id="fold" d="M0 0l4 4 4-4" stroke="#536574" stroke-width="1.5" fill="none"/>
+  </defs>
+  <rect width="1020" height="664" fill="#f2f6f6"/>
+  <text x="36" y="44" class="head">同一篇笔记，三个阅读状态</text>
+  <text x="984" y="43" class="sub" text-anchor="end">LOCUS　 /　 300 px　 /　 设计校样</text>
+  <g transform="translate(36 110)">
+    <text y="-20" class="tag">01　隐藏已完成</text>
+    <use xlink:href="#panel"/>
+    <text x="48" y="77" class="sub">筛选任务或笔记…</text>
+    <path d="M37 113a17 17 0 0 1 17 17" stroke="#147768" stroke-width="3.5" fill="none"/>
+    <text class="sub" x="72" y="147">9 待办　 ·　完成 3 / 12</text>
+    <use xlink:href="#fold" x="20" y="185"/>
+    <text x="40" y="192" class="strong">本页任务</text><text x="278" y="192" class="count">1</text>
+    <use xlink:href="#dot" x="24" y="214"/>
+    <text x="40" y="219">画时间图 #DV</text>
+    <text x="40" y="238" class="sub">收包顺序 › 验证计划</text>
+    <use xlink:href="#fold" x="20" y="260"/>
+    <text x="40" y="267" class="strong">直接提及</text><text x="278" y="267" class="count">2</text>
+    <rect x="14" y="277" width="272" height="71" class="ink" rx="6"/>
+    <use xlink:href="#dot" x="24" y="293"/>
+    <text x="40" y="298">核对 顺序规则 的两个反例</text>
+    <text x="40" y="318">#DV #重点</text>
+    <text x="40" y="337" class="sub">周会 › 验证 · 第 6 行</text>
+    <path d="M260 298l9-9m-8 0h8v8" class="ink"/>
+    <use xlink:href="#dot" x="24" y="365"/>
+    <text x="40" y="370">重读 收包顺序 与 收包顺序#验证计划</text>
+    <text x="40" y="389" class="sub">2026-12-18 › 今日</text>
+    <use xlink:href="#fold" transform="translate(22 423) rotate(-90)"/>
+    <text x="40" y="424" class="strong">相关笔记中的其他任务</text><text x="278" y="424" class="count">6</text>
+    <text y="516">折叠改变可见行，分母仍是 12。</text>
+  </g>
+  <g transform="translate(360 110)">
+    <text y="-20" class="tag">02　搜索只命中周边</text>
+    <use xlink:href="#panel"/><use xlink:href="#clear"/>
+    <rect x="14" y="55" width="232" height="34" rx="6" class="ink"/>
+    <text x="48" y="77">定义控制变量</text>
+    <text class="sub" x="72" y="147">1 待办　 ·　完成 0 / 1　 ·　按筛选</text>
+    <use xlink:href="#fold" x="20" y="185"/>
+    <text x="40" y="192" class="strong">相关笔记中的其他任务</text><text x="278" y="192" class="count">1</text>
+    <use xlink:href="#dot" x="24" y="214"/>
+    <text x="40" y="219">定义控制变量</text>
+    <text x="40" y="238" class="sub">研究主题 · 第 5 行</text>
+    <text y="516">命中关键词，仍保留原来的关系。</text>
+  </g>
+  <g transform="translate(684 110)">
+    <text y="-20" class="tag">03　结果被完成开关隐藏</text>
+    <use xlink:href="#panel"/><use xlink:href="#clear"/>
+    <text x="48" y="77">阅读基础规则</text>
+    <circle cx="37" cy="130" r="17" fill="none" stroke="#147768" stroke-width="3.5"/>
+    <text class="sub" x="72" y="147">0 待办　 ·　完成 1 / 1　 ·　按筛选</text>
+    <text x="18" y="203">找到 1 项，已完成。</text>
+    <rect x="18" y="219" width="104" height="34" rx="6" fill="#e2f3ee"/>
+    <text x="37" y="241" class="tag">显示已完成</text>
+    <text y="516">保留搜索词，直接给出查看入口。</text>
+  </g>
+</svg>

@@ -3,7 +3,7 @@
 **Find the tasks behind the note you’re reading.**
 打开一篇笔记，找回散落在别处、指向它的待办。
 
-[中文说明](README.zh-CN.md) · [Engineering guide](CONTRIBUTING.md) · [Product spec / 产品规格](doc/spec.md) · [Verification / 验证记录](doc/evidence/M0.md)
+[中文说明](README.zh-CN.md) · [Engineering guide](doc/development.md) · [Product spec / 产品规格](doc/spec.md) · [Verification / 验证记录](doc/evidence/M0.md)
 
 ![Locus showing a sample field guide alongside tasks written in the current note and tasks mentioning it](doc/design/panel.png)
 

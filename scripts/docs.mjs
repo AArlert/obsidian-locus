@@ -2,7 +2,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
-const read = (f) => readFileSync(f, "utf8"),
+const read = (f) => readFileSync(f, "utf8").replaceAll("\r\n", "\n"),
   fail = (m) => {
     throw Error(m);
   };
@@ -17,12 +17,25 @@ const files = [
   "AGENTS.md",
   ...walk("doc").filter((f) => f.endsWith(".md")),
 ];
+const specs = new Map(),
+  experiments = new Map(),
+  interfaces = new Map();
 const req = new Map(),
   cases = new Map(),
   count = {};
 let links = 0;
 for (const f of files) {
   const txt = read(f);
+  const section = f.match(/(?:^|[\\/])(\d+(?:\.\d+)?)-[^/\\]+\.md$/)?.[1];
+  if (section && dirname(f) === join("doc", "spec")) {
+    if (specs.has(section)) fail("duplicate chapter " + section);
+    specs.set(section, { f, txt });
+    for (const [line, id] of txt.matchAll(/^\| ([IP]\d+) \|.*$/gm)) {
+      const table = id.startsWith("I") ? interfaces : experiments;
+      if (table.has(id)) fail("duplicate " + id);
+      table.set(id, line);
+    }
+  }
   for (const m of txt.matchAll(/\]\(([^)\n]+)\)/g)) {
     const p = m[1].split("#")[0];
     if (!p || /^https?:/.test(p)) continue;
@@ -53,7 +66,14 @@ for (const f of files) {
         (m) => [m[1], resolve(dirname(f), m[2])],
       );
       if (!ids.length) fail("no cases " + id);
-      req.set(id, { line, ids });
+      const chapter = cells[4].match(/^\[([\d.]+)\]\(([^)]+)\)$/);
+      if (!chapter) fail(id + " chapter");
+      req.set(id, {
+        line,
+        ids,
+        section: chapter[1],
+        file: resolve(dirname(f), chapter[2]),
+      });
     } else {
       const [, r, a, b, type, state, evidence] = cells;
       const rid = r?.match(/\[(R\d+)\]/)?.[1];
@@ -75,14 +95,54 @@ for (const f of files) {
     }
   }
 }
-for (const [r, item] of req)
+for (const [r, item] of req) {
+  const spec = specs.get(item.section);
+  if (!spec || resolve(spec.f) !== item.file) fail(r + " wrong chapter");
+  const acceptance = spec.txt
+    .split("## 验收")
+    .at(1)
+    ?.split("\n")
+    .find((l) => l.startsWith("- [" + r + "]"));
+  const listed = Array.from(
+    acceptance?.matchAll(/\[([A-HU]\d+)\]\(([^)]+)\)/g) ?? [],
+  );
+  if (
+    listed.length !== item.ids.length ||
+    item.ids.some(
+      ([id, path]) =>
+        !listed.some(
+          ([, key, link]) =>
+            key === id && resolve(dirname(spec.f), link) === path,
+        ),
+    )
+  )
+    fail(r + " acceptance mismatch in " + spec.f);
   for (const [id, p] of item.ids) {
     if (cases.get(id)?.r !== r || cases.get(id).path !== p)
       fail(r + " missing/wrong " + id);
   }
+}
+if (!interfaces.size || !experiments.size) fail("missing registry");
+for (const [id, line] of interfaces) {
+  const cells = line
+    .slice(1, -1)
+    .split("|")
+    .map((cell) => cell.trim());
+  if (
+    cells.length !== 6 ||
+    cells.some((cell) => !cell) ||
+    !["运行", "离线", "候选"].includes(cells[1])
+  )
+    fail("invalid interface " + id);
+  const checks = cells[5].split(/\s+/);
+  if (!checks.some((key) => cases.has(key))) fail(id + " missing case");
+  for (const key of checks)
+    if (!cases.has(key) && !experiments.has(key))
+      fail(id + " unknown check " + key);
+}
 for (const [id, item] of cases)
   if (!req.get(item.r)?.ids.some(([k]) => k === id)) fail("orphan " + id);
-if (req.size < 42 || cases.size < 116) fail("shrank baseline");
+if (req.size < 42 || cases.size < 121) fail("shrank baseline");
 const rows = walk("tests/user_tests/Work")
   .flatMap((f) => read(f).split("\n"))
   .filter((l) => /^\s*- \[[ xX]\]/.test(l));
@@ -99,12 +159,41 @@ console.log({
   links,
   requirements: req.size,
   scenarios: cases.size,
+  interfaces: interfaces.size,
+  experiments: experiments.size,
   states: count,
 });
 const args = process.argv.slice(2);
 if (args.includes("--handover")) console.log(read("doc/log.md"));
 if (args.includes("--focus")) {
-  for (const q of args.slice(args.indexOf("--focus") + 1)) {
+  const queries = args.slice(args.indexOf("--focus") + 1);
+  if (!queries.length) fail("missing focus query");
+  for (const q of queries) {
+    const row = interfaces.get(q) ?? experiments.get(q);
+    if (row) {
+      console.log(row);
+      continue;
+    }
+    const [number, heading] = q.split("#", 2);
+    const spec = specs.get(number);
+    if (spec) {
+      if (heading === undefined) {
+        console.log(spec.txt);
+        continue;
+      }
+      const lines = spec.txt.split(/\r?\n/);
+      const start = lines.findIndex(
+        (line) => /^##+ /.test(line) && line.replace(/^#+ /, "") === heading,
+      );
+      if (start < 0 || q !== number + "#" + heading)
+        fail("unknown section " + q);
+      const level = lines[start].indexOf(" ");
+      const boundary = new RegExp("^#{1," + level + "} ");
+      let end = start + 1;
+      while (end < lines.length && !boundary.test(lines[end])) end++;
+      console.log(lines.slice(start, end).join("\n").trimEnd());
+      continue;
+    }
     const x = req.get(q) || req.get(cases.get(q)?.r);
     if (!x) fail("unknown id " + q);
     console.log(x.line);
