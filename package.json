@@ -15,9 +15,12 @@
     "format": "prettier --write src scripts tests/dev_tests styles.css",
     "check": "npm run docs && prettier --check src scripts tests/dev_tests styles.css && npm run typecheck && npm test && npm run build"
   },
-  "engines": { "node": ">=22.14.0" },
+  "engines": {
+    "node": ">=22.14.0"
+  },
   "devDependencies": {
     "esbuild": "0.27.3",
+    "linkedom": "^0.18.15",
     "obsidian": "1.12.3",
     "prettier": "3.8.1",
     "typescript": "5.9.3"

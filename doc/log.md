@@ -1,12 +1,22 @@
 # Locus 工程交接
 
+## 2026-12-19 · 协作章程重构与机械化门禁
+
+**已做。** 将顶层入口收敛为唯一可执行的 [AGENTS.md](../AGENTS.md)（含 T0–T3 风险分级、意图展开卡、自主/停问枚举、品味裁决、DoD 与交付报告模板），配套拆分为 [工程章程](engineering.md)、[体验章程](ux.md)、[产品决策](product/decisions.md)、[写入与恢复](product/safety.md)、[路线与功能分册](product/roadmap.md) 及 [实机验收](acceptance.md)。旧 121 条场景矩阵与接口登记表冻结归档至 [doc/archive/](archive/README.md)，导出契约迁入 `src/` TSDoc，运行代码零行为改动。精简 `scripts/docs.mjs`，新增架构红线门禁 `guard.test.mjs` 与基于 `linkedom` 的 `panel.test.mjs`（含 [BUG-001](bugs/BUG-001.md)、[BUG-002](bugs/BUG-002.md) 跑红 `todo` 反例）。
+
+**验证。** Windows / Node 26，`npm run check` 全绿：校验 28 篇现行文档与 135 条本地文件/标题锚点链接（`AGENTS.md` 75 行），Prettier 与 TypeScript `strict` 零警告，33 项自动化测试（31 项通过、2 项已知缺陷 `todo` 跑红，0 失败），构建产物 `dist/locus/main.js`（18.2kb）运行逻辑零变更；`npm run vault` 隔离样本库生成与源文件比对一致。
+
+**未验证。** 本轮不修改插件运行时行为；仍未在真实 Obsidian 桌面端、多主题、中文输入法或移动端执行实机验收。
+
+**下一步。** 按 T1 流程修复 [BUG-001](bugs/BUG-001.md) 与 [BUG-002](bugs/BUG-002.md) 并移除 `todo` 标记；在 `npm run vault` 生成的独立样本库中按 [实机验收清单](acceptance.md) 完成桌面端首轮实测。
+
 ## 2026-12-18 · 规格与开发入口
 
-从[工作台](development.md)选动作，用 `npm run docs -- --focus 2.4#交互总则 I08 P07 B5` 定位。设计取舍、可维护性、视觉与[接口登记](spec/4.1-接口登记.md)已按调用关系整理。新增[窄栏校样](design/README.md)和 H9–H13。保留原有 UR、Q、优先级和阶段，不改变运行代码、依赖与版本。
+从[协作章程](../AGENTS.md)按风险分级进入，历史接口表已归档于[接口登记](archive/4.1-接口登记.md)。新增[窄栏校样](design/README.md)。保留原有 UR、Q、优先级和阶段，不改变运行代码、依赖与版本。
 
 **验证。** 基线 fc44627。Linux x64、Node 24.24.0，`npm run check` 改前 20 项、改后 23 项自动化通过。R07 查询的需求和场景行逐行一致。新检查能拒绝错误小节、未知实验和验收缺项。独立样本库的 Work 目录和插件文件与源目录一致。对照改前构建，三个插件产物 SHA-256 均未变。
 
-**未通过。** [组件对照](evidence/preview-states.md)复现 [BUG-001](bug/BUG-001.md) 和 [BUG-002](bug/BUG-002.md)。自动化通过只说明检查本身成功。未做 Obsidian 实机、移动端、主题或辅助技术验收，未接入写回，未发布。
+**未通过。** [组件对照](evidence/preview-states.md)复现 [BUG-001](bugs/BUG-001.md) 和 [BUG-002](bugs/BUG-002.md)。自动化通过只说明检查本身成功。未做 Obsidian 实机、移动端、主题或辅助技术验收，未接入写回，未发布。
 
 **下一步。** 按 H10、H11 修复后复验，同时保留 H9 的只读行为。按 P01、P02、P04、P07 核对双窗、真实缓存与精确回源，特别是 eState.line 的实际行为。H13 需交错关闭、重开与旧读取失败。
 

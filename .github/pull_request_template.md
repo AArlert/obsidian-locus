@@ -1,16 +1,18 @@
-## User action and intended result
+## Risk tier & user workflow (T0 / T1 / T2 / T3)
 
-## Requirement, scenario and interface IDs
+[Collaboration charter](AGENTS.md) · [Engineering charter](doc/engineering.md) · [UX charter](doc/ux.md)
 
-[Development guide](https://github.com/AArlert/obsidian-locus/blob/master/doc/development.md) · [Interface register](https://github.com/AArlert/obsidian-locus/blob/master/doc/spec/4.1-接口登记.md)
+- **What changed & owning layer**:
+- **Counterexample & adjacent regression guarded**:
 
-Which adjacent action must stay unchanged? What input would disprove the proposed behavior?
-
-## Evidence
+## Verification
 
 - [ ] Ran `npm run check`
-- [ ] Checked an adjacent workflow
-- [ ] Listed untested hosts and known limitations
-- [ ] Removed private notes, local paths and credentials
+- [ ] Added/updated automated counterexample & adjacent regression tests (T1+)
+- [ ] Verified fictional-only test data (no private notes, local paths, or credentials)
 
-## Write scope and recovery (if applicable)
+### Tested (commands & real output)
+
+### Untested (real Obsidian Desktop, themes, IME, platforms not yet checked)
+
+## Assumptions, write scope & recovery (required for T3)

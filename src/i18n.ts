@@ -54,6 +54,7 @@ const zh: typeof en = {
   remaining: "待办",
   error: "无法打开这篇笔记。",
 };
+/** 界面文案唯一真相源：`zh` 前缀使用简体中文，其余语言回退英文。禁止在业务逻辑中按译文分支。 */
 export const words = (language: string) =>
   language.startsWith("zh") ? zh : en;
 export type Copy = typeof en;

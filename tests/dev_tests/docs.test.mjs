@@ -11,32 +11,34 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
-const focus = (...args) =>
-  spawnSync(process.execPath, ["scripts/docs.mjs", "--focus", ...args], {
+const runDocs = (cwd, ...args) =>
+  spawnSync(process.execPath, ["scripts/docs.mjs", ...args], {
+    cwd,
     encoding: "utf8",
   });
 
-test("开发入口按节、接口、实验、场景混合定位，节选不溢出到下一节", () => {
-  const r = focus("2.4#交互总则", "I08", "P07", "B5");
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /## 交互总则/);
-  assert.doesNotMatch(r.stdout, /## 先保护正在进行的动作/);
-  for (const id of ["I08", "P07", "R07", "B5", "B6", "B7"])
-    assert.ok(r.stdout.includes("| " + id + " |"));
-  assert.equal(focus("B5").stdout, focus("R07").stdout);
-  assert.match(focus("3.10").stdout, /# 3\.10 旧格式/);
+test("docs --handover 只输出最新一条交接且包含四段必填结构，未知参数报错", () => {
+  const ok = runDocs(process.cwd(), "--handover");
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /^## /);
+  for (const part of ["已做", "验证", "未验证", "下一步"])
+    assert.ok(ok.stdout.includes(part), `missing ${part}`);
+  assert.equal(
+    (ok.stdout.match(/^## /gm) ?? []).length,
+    1,
+    "handover 应只打印最新一节，避免历史膨胀淹没注意力",
+  );
+
+  const bad = runDocs(process.cwd(), "--focus");
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /unknown option --focus/);
 });
 
-test("缺失参数、未知接口和错误标题不能退回整章", () => {
-  assert.match(focus().stderr, /missing focus query/);
-  assert.match(focus("I9999").stderr, /unknown id I9999/);
-  assert.match(focus("2.4#不存在").stderr, /unknown section/);
-});
-
-test("引用不存在的实验或遗漏验收场景时检查失败，原仓库保持不变", (t) => {
+test("断链、错误标题锚点、AGENTS.md 超 150 行、交接漏写未验证均被拦截", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "locus-docs-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const path of [
+    ".github",
     "AGENTS.md",
     "CONTRIBUTING.md",
     "README.md",
@@ -46,38 +48,42 @@ test("引用不存在的实验或遗漏验收场景时检查失败，原仓库�
     "src",
     "tests",
     "styles.css",
-    "package.json",
-    "manifest.json",
-    "versions.json",
-    "package-lock.json",
   ])
     cpSync(path, join(dir, path), { recursive: true });
-  const run = () =>
-    spawnSync(process.execPath, ["scripts/docs.mjs"], {
-      cwd: dir,
-      encoding: "utf8",
-    });
-  const clean = run();
-  assert.equal(clean.status, 0, clean.stderr);
-  function reject(file, from, to, pattern) {
-    const path = join(dir, "doc/spec", file);
-    const original = readFileSync(path, "utf8");
-    writeFileSync(path, original.replace(from, to));
-    const result = run();
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, pattern);
-    writeFileSync(path, original);
+
+  assert.equal(runDocs(dir).status, 0);
+
+  function expectFail(relPath, mutate, pattern) {
+    const file = join(dir, relPath);
+    const original = readFileSync(file, "utf8");
+    try {
+      writeFileSync(file, mutate(original), "utf8");
+      const res = runDocs(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, pattern);
+    } finally {
+      writeFileSync(file, original, "utf8");
+    }
   }
-  reject(
-    "4.1-接口登记.md",
-    "A10 B10 H9 P07",
-    "A10 B10 H9 P999",
-    /I08 unknown check P999/,
+
+  expectFail(
+    "AGENTS.md",
+    (s) => s + "\n[不存在的文件](doc/no-such-file.md)\n",
+    /broken link doc\/no-such-file\.md/,
   );
-  reject(
-    "3.9-视觉与可达性.md",
-    "[H11](../testplan/H-横向质量.md)",
-    "",
-    /R39 acceptance mismatch/,
+  expectFail(
+    "AGENTS.md",
+    (s) => s + "\n[不存在的小节](doc/engineering.md#不存在的小节)\n",
+    /broken anchor doc\/engineering\.md#不存在的小节/,
+  );
+  expectFail(
+    "AGENTS.md",
+    (s) => s + "\n".repeat(160) + "尾行",
+    /AGENTS\.md exceeds 150-line attention budget/,
+  );
+  expectFail(
+    "doc/log.md",
+    (s) => s.replace("**未验证。**", "已略过："),
+    /missing required section: 未验证/,
   );
 });

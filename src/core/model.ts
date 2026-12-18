@@ -1,4 +1,8 @@
-/** 每个键只在同一次索引中有效，禁止用作设备间的任务身份。 */
+/**
+ * 单次内存快照中的任务投影。
+ * `path` 与零基 `line` 仅在本次快照内有效，严禁当作跨版本或跨设备的永久身份；
+ * `raw` 保留首行原文供回源比对，`title` 仅用于展示，`targets` 仅收录任务首行自身解析成功的内链。
+ */
 export interface Task {
   path: string;
   line: number;
@@ -13,12 +17,17 @@ export interface Note {
   targets: Set<string>;
   tasks: Task[];
 }
+/** 宿主缓存提取出的单文件零基行坐标候选（`markers`、`headings`、`links` 共用同一套原文行号）。 */
 export interface Snapshot {
   markers: { line: number; state: string }[];
   headings: { line: number; title: string }[];
   links: { line: number; target: string }[];
 }
 export const byPath = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+/**
+ * 单文件纯归集：对照宿主候选与真实首行核对普通二态复选框（`[ ]` / `[x]` / `[X]`）。
+ * 越界、重复行或状态符不符均跳过；无候选时不自行扫描正文（避免误收代码块伪任务）。
+ */
 export function collect(path: string, text: string, meta: Snapshot): Note {
   const lines = text.split(/\r?\n/);
   const targets = new Set<string>();
@@ -65,7 +74,10 @@ export function collect(path: string, text: string, meta: Snapshot): Note {
 }
 export const categories = ["local", "direct", "related", "all"] as const;
 export type Group = (typeof categories)[number];
-/** 先按来源和行内引用分层，再做显示过滤。每个源项最多进入一组。 */
+/**
+ * 纯内存查询与分层统计：`focus === null` 时归入 `all`；指定目标时取目标及其双向一跳邻居，
+ * 按 `local > direct > related` 互斥归入最强证据组。`total` 与 `done` 在隐藏完成项和分页前统计。
+ */
 export function project(
   notes: ReadonlyMap<string, Note>,
   focus: string | null,

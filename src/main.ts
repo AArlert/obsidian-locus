@@ -39,6 +39,10 @@ class LocusView extends ItemView {
   }
 }
 
+/**
+ * 唯一宿主适配层：管理命令与视图生存期，仅在有打开面板时维护内存索引；
+ * `open` 导航前重读磁盘原文核对目标行，失配则提示并触发重索引。
+ */
 export default class Locus extends Plugin implements Source {
   readonly copy = words(getLanguage());
   readonly notes = new Map<string, Note>();

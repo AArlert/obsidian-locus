@@ -3,7 +3,7 @@
 **Find the tasks behind the note you’re reading.**
 打开一篇笔记，找回散落在别处、指向它的待办。
 
-[中文说明](README.zh-CN.md) · [Engineering guide](doc/development.md) · [Product spec / 产品规格](doc/spec.md) · [Verification / 验证记录](doc/evidence/M0.md)
+[中文说明](README.zh-CN.md) · [Collaboration charter](AGENTS.md) · [Engineering](doc/engineering.md) · [UX](doc/ux.md) · [Acceptance](doc/acceptance.md)
 
 ![Locus showing a sample field guide alongside tasks written in the current note and tasks mentioning it](doc/design/panel.png)
 
@@ -40,4 +40,4 @@ npm run vault
 
 Open `test-vault` as a separate vault in Obsidian Desktop (development target 1.12.3+), enable Locus manually, and open `Work/收包顺序.md`. The panel should show **two direct mentions** from different notes. The fixture command refuses to overwrite an existing vault. A normal build places `main.js`, `styles.css` and `manifest.json` in `dist/locus/`.
 
-Please use fictional notes for bug reports. The [roadmap](doc/spec/5-Roadmap.md) describes design goals, while [the handover](doc/log.md) tracks what has actually been built.
+Please use fictional notes for bug reports. The [roadmap](doc/product/roadmap.md) describes design goals, while [the handover](doc/log.md) tracks what has actually been built.

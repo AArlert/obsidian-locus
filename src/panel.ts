@@ -6,6 +6,7 @@ import {
   type Group,
 } from "./core/model";
 import type { Copy } from "./i18n";
+/** 面板消费的窄只读数据源接口；面板不得直接修改 `notes` 集合。 */
 export interface Source {
   notes: Map<string, Note>;
   active: string | null;
@@ -62,7 +63,7 @@ function ring(parent: HTMLElement, done: number, total: number) {
 }
 const basename = (path: string) =>
   path.split("/").at(-1)!.replace(/\.md$/i, "");
-/** 窗格状态归当前视图，切换目标不会改变另一个面板。 */
+/** 单窗格视图：独立持有锁定路径、范围、搜索词、完成筛选、折叠组与分页上限，重绘时恢复焦点与滚动位置。 */
 export class Panel {
   private pinned: string | null = null;
   private all = false;
