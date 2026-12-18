@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-vault/
+.obsidian/
+*.tsbuildinfo
+*.log
+.env*
+LOCAL.md
+.DS_Store
+coverage/
+.vscode/
+.idea/
+*.zip
+.agent/

@@ -1,0 +1,166 @@
+.locus {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--font-ui-small, 14px);
+  color: var(--text-normal);
+  height: 100%;
+  min-height: 0;
+  padding: 16px 14px;
+  max-width: 820px;
+  margin: auto;
+  container-type: inline-size;
+}
+.locus .lc-controls,
+.locus .lc-search {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.locus button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px 9px;
+  border-radius: var(--radius-s, 6px);
+  box-shadow: none;
+  height: auto;
+  line-height: 1.45;
+}
+.locus button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.locus button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+.locus button:disabled {
+  opacity: 0.45;
+}
+.locus button[aria-pressed="true"] {
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+  font-weight: 600;
+}
+.locus .lc-controls button:nth-child(3) {
+  margin-inline-start: auto;
+}
+.locus .lc-search input {
+  flex: 1;
+  min-width: 80px;
+  font: inherit;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.locus .lc-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.locus .lc-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 5px 18px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow-wrap: anywhere;
+}
+.locus .lc-summary strong {
+  font-size: 1.28em;
+  line-height: 1.45;
+}
+.locus .lc-summary svg {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 3;
+  stroke: var(--background-modifier-border);
+}
+.locus .lc-summary circle:last-child {
+  stroke: var(--interactive-accent);
+}
+.locus .lc-group {
+  margin: 12px 0;
+}
+.locus .lc-group-label,
+.locus .lc-row {
+  display: flex;
+  width: 100%;
+  gap: 9px;
+  align-items: center;
+  white-space: normal;
+  text-align: start;
+  justify-content: flex-start;
+}
+.locus .lc-group-label {
+  font-size: 0.93em;
+  font-weight: 600;
+}
+.locus .lc-group-label span:last-child {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.locus .lc-row {
+  align-items: flex-start;
+  color: var(--text-normal);
+  padding-block: 9px;
+}
+.locus .lc-content {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.locus .lc-dot {
+  border-radius: 50%;
+  background: var(--text-accent);
+  width: 6px;
+  height: 6px;
+  margin: 7px 4px 0 1px;
+  flex: none;
+}
+.locus .lc-done .lc-dot {
+  background: transparent;
+  margin-top: 0;
+  color: var(--text-muted);
+}
+.locus .lc-done .lc-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.locus .lc-caption,
+.locus .lc-foot,
+.locus .lc-empty {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.87em;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.locus .lc-jump {
+  color: var(--text-faint);
+  opacity: 0;
+}
+.locus .lc-row:is(:hover, :focus-visible) .lc-jump {
+  opacity: 1;
+}
+.locus .lc-foot {
+  padding: 10px 5px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+@container (max-width:300px) {
+  .locus .lc-controls {
+    gap: 2px;
+  }
+  .locus .lc-controls button {
+    padding: 6px;
+  }
+}

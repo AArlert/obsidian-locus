@@ -1,0 +1,10 @@
+{
+  "id": "locus",
+  "name": "Locus",
+  "version": "0.1.0",
+  "minAppVersion": "1.12.3",
+  "description": "Find tasks in the current note and across its links, then jump back to the source.",
+  "author": "AArlert",
+  "authorUrl": "https://github.com/AArlert",
+  "isDesktopOnly": true
+}
