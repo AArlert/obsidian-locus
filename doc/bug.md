@@ -2,8 +2,8 @@
 
 | 编号 | 状态 | 影响 | 自动化反例 |
 |---|---|---|---|
-| [BUG-001](BUG-001.md) | 待修 | 清空搜索丢失手工展开状态 | [panel.test.mjs](../../tests/dev_tests/panel.test.mjs) (`todo`) |
-| [BUG-002](BUG-002.md) | 待修 | 无匹配时仍展示空进度环 | [panel.test.mjs](../../tests/dev_tests/panel.test.mjs) (`todo`) |
+| [BUG-001](bug/BUG-001.md) | 待修 | 清空搜索丢失手工展开状态 | [panel.test.mjs](../tests/dev_tests/panel.test.mjs) (`todo`) |
+| [BUG-002](bug/BUG-002.md) | 待修 | 无匹配时仍展示空进度环 | [panel.test.mjs](../tests/dev_tests/panel.test.mjs) (`todo`) |
 
 ## 登记与关闭铁律
 

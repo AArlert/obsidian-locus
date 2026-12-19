@@ -1,6 +1,6 @@
 ## Risk tier & user workflow (T0 / T1 / T2 / T3)
 
-[Collaboration charter](AGENTS.md) · [Engineering charter](doc/engineering.md) · [UX charter](doc/ux.md)
+[Collaboration charter](AGENTS.md) · [Spec index](doc/spec.md) · [Engineering charter](doc/spec/4-架构与工程.md) · [UX charter](doc/spec/2.2-体验与视觉.md) · [Test plan](doc/testplan.md)
 
 - **What changed & owning layer**:
 - **Counterexample & adjacent regression guarded**:

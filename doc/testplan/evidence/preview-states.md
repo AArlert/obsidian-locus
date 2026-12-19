@@ -4,15 +4,15 @@
 
 ## 复演
 
-从 [Work](../../tests/user_tests/Work)、[Daily](../../tests/user_tests/Daily) 与 [Research](../../tests/user_tests/Research) 取四篇样本。按复选行、标题和已知文件路径构造行号与解析目标，调用 [collect](../../src/core/model.ts)。用同一个 Source 和中文文案挂两个 [Panel](../../src/panel.ts)，活动路径为 Work/收包顺序.md，busy 为 false，skipped 为 0。两边均按锁定，依次操作第一窗，读取组头计数、aria-expanded、摘要和内容区按钮。
+从 [Work](../../../tests/user_tests/Work)、[Daily](../../../tests/user_tests/Daily) 与 [Research](../../../tests/user_tests/Research) 取四篇样本。按复选行、标题和已知文件路径构造行号与解析目标，调用 [collect](../../../src/core/model.ts)。用同一个 Source 和中文文案挂两个 [Panel](../../../src/panel.ts)，活动路径为 Work/收包顺序.md，busy 为 false，skipped 为 0。两边均按锁定，依次操作第一窗，读取组头计数、aria-expanded、摘要和内容区按钮。
 
 | 输入 | 观察 | 对照结论 |
 |---|---|---|
 | 初次打开 → 展开周边 | 1、2、6，完成 3/12。第一窗展开，第二窗折叠 | 互不影响 |
-| 搜「定义控制变量」→ 清空 | 周边 1，完成 0/1。清空回 3/12，两边均折叠 | [BUG-001](../bugs/BUG-001.md) |
+| 搜「定义控制变量」→ 清空 | 周边 1，完成 0/1。清空回 3/12，两边均折叠 | [BUG-001](../../bug/BUG-001.md) |
 | 显示完成 → 隐藏 | 2、2、8 → 1、2、6，分数不变 | 组数与摘要的口径可区分 |
 | 搜「阅读基础规则」 | 1/1，出现「显示已完成」 | 恢复入口存在 |
-| 搜「无匹配词」 | 0/0，仍有摘要 SVG | [BUG-002](../bugs/BUG-002.md) |
+| 搜「无匹配词」 | 0/0，仍有摘要 SVG | [BUG-002](../../bug/BUG-002.md) |
 | 清空，模拟 skipped = 1，然后从 notes 移除目标并重绘 | 先见「暂不可用的笔记 1」，后见「来源已变，请刷新后重试。」 | 仅验证分支文案，未模拟真实删除或事件顺序 |
 
 H10、H11 记录已在组件层出现的失败。其余步骤与端仍待实机，不能从相邻结果推断场景整体通过。

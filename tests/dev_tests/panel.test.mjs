@@ -264,7 +264,7 @@ test("回源导航、分屏修饰键、英文回退与销毁释放", () => {
 
 test(
   "BUG-001：搜索前手工展开周边组，搜索后再清空仍应恢复手工展开状态",
-  { todo: "待修：见 doc/bugs/BUG-001.md" },
+  { todo: "待修：见 doc/bug/BUG-001.md" },
   () => {
     const { leftRoot } = createHarness("zh-CN");
     leftRoot.querySelector('[data-key="related"]').click();
@@ -288,7 +288,7 @@ test(
 
 test(
   "BUG-002：完整索引下搜索无匹配词（total === 0）时不应渲染空进度环 SVG",
-  { todo: "待修：见 doc/bugs/BUG-002.md" },
+  { todo: "待修：见 doc/bug/BUG-002.md" },
   () => {
     const { leftRoot } = createHarness("zh-CN");
     typeSearch(leftRoot, "绝不会命中的关键词");
